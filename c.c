@@ -68,3 +68,51 @@ int check_double(char* word) {
 
     return 0;
 }
+
+
+#define _CRT_SECURE_NO_WARNINGS
+
+#include <stdio.h>
+#include <locale.h>
+
+int main() {
+	setlocale(LC_CTYPE, "RUS");
+	int m[50][50];
+	int stro, stol;
+	printf("Введите количество строк и столбцов через пробел\n");
+	scanf("%d %d", &stro, &stol);
+
+	if (stro > 50 || stol > 50 || stro == 0 || stol == 0) return 1;
+
+	for (int i = 0; i < stro; i++) {
+		for (int j = 0; j < stol; j++) {
+			printf("a[%d][%d] = ", i, j);
+			scanf("\n%d", &m[i][j]);
+
+		}
+	}
+
+	for (int i = -1; i < stro; i++) {
+
+		for (int j = 0; j < stol; j++) {
+
+			if (i == -1) printf(" %d ", j);
+			else if (i != -1 && j == -1) printf(" %d ", i + 1);
+			else printf(" %d ", m[i][j]);
+			if (j = stol) printf("\n");
+			
+		}
+	}
+	
+	int s, st, s2, st2;
+	printf("Введите строку и столбец первой остановки через пробел\n");
+	scanf("%d %d", &s, &st);
+
+	printf("Введите строку и столбец второй остановки через пробел\n");
+	scanf("%d %d", &s2, &st2);
+
+	printf("Стоимость проезда от остановки [%d][%d] до остановки [%d][%d] равна %d\n", s, st, s2, st2, m[s][st] + m[s2][st2]);
+
+	
+
+}
